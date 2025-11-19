@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giang is everything ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scrolling-column left">
+        <div class="column-content">
+            <img src="Giang1.jpg" alt="Scroll Image 1">
+            <img src="Giang2.jpg" alt="Scroll Image 2">
+            <img src="Giang3.jpg" alt="Scroll Image 3">
+            <img src="Giang4.jpg" alt="Scroll Image 4">
+            <img src="Giang5.jpg" alt="Scroll Image 5">
+            <img src="Giang6.jpg" alt="Scroll Image 6">
+            <img src="Giang7.jpg" alt="Scroll Image 6">
+            <img src="Giang8.jpg" alt="Scroll Image 6">
+            <img src="Giang9.jpg" alt="Scroll Image 6">
+            <img src="Giang10.jpg" alt="Scroll Image 6">
+            <img src="Giang11.jpg" alt="Scroll Image 6">
+            <img src="giang12.jpg" alt="Scroll Image 6">
+            
+        </div>
+        <div class="column-content" aria-hidden="true">
+            <img src="Giang13.jpg" alt="Scroll Image 7">
+            <img src="Giang14.jpg" alt="Scroll Image 8">
+            <img src="Giang15.jpg" alt="Scroll Image 9">
+            <img src="Giang16.jpg" alt="Scroll Image 10">
+            <img src="Giang18.jpg" alt="Scroll Image 11">
+            <img src="19.jpg" alt="Scroll Image 12">
+            <img src="20.jpg" alt="Scroll Image 12">
+            <img src="21.jpg" alt="Scroll Image 12">
+            <img src="22.jpg" alt="Scroll Image 12">
+            <img src="23.jpg" alt="Scroll Image 12">
+            <img src="24.jpg" alt="Scroll Image 12">
+        </div>
+    </div>
+
+    <div class="scrolling-column right">
+        <div class="column-content" aria-hidden="true">
+            <img src="Giang13.jpg" alt="Scroll Image 7">
+            <img src="Giang14.jpg" alt="Scroll Image 8">
+            <img src="Giang15.jpg" alt="Scroll Image 9">
+            <img src="Giang16.jpg" alt="Scroll Image 10">
+            <img src="Giang18.jpg" alt="Scroll Image 11">
+            <img src="19.jpg" alt="Scroll Image 12">
+            <img src="20.jpg" alt="Scroll Image 12">
+            <img src="21.jpg" alt="Scroll Image 12">
+            <img src="22.jpg" alt="Scroll Image 12">
+            <img src="23.jpg" alt="Scroll Image 12">
+            <img src="24.jpg" alt="Scroll Image 12">
+        </div>
+        <div class="column-content">
+            <img src="Giang1.jpg" alt="Scroll Image 1">
+            <img src="Giang2.jpg" alt="Scroll Image 2">
+            <img src="Giang3.jpg" alt="Scroll Image 3">
+            <img src="Giang4.jpg" alt="Scroll Image 4">
+            <img src="Giang5.jpg" alt="Scroll Image 5">
+            <img src="Giang6.jpg" alt="Scroll Image 6">
+            <img src="Giang7.jpg" alt="Scroll Image 6">
+            <img src="Giang8.jpg" alt="Scroll Image 6">
+            <img src="Giang9.jpg" alt="Scroll Image 6">
+            <img src="Giang10.jpg" alt="Scroll Image 6">
+            <img src="Giang11.jpg" alt="Scroll Image 6">
+            <img src="giang12.jpg" alt="Scroll Image 6">
+            
+        </div>
+        
+    </div>
+    
+    <h1>Giang ơi</i></h1>
+    <p>Cảm ơn Giang đã xuất hiện bên cạnh Phát.Thật hạnh phúc khi có em bên cạnh anh</p>
+    <p>Anh yêu em nhiều lắm .Thật vui khi cuộc sống anh lại có em bên cạnh mang nhiều màu sắc về cuộc sống nhàm chán này đến với anh</p>
+
+    <!-- SLIDESHOW CONTAINER -->
+    <div class="slideshow-container">
+        <!-- Slide 1: Hình ảnh -->
+        <img class="slide" src="23.jpg" alt="Hình 1" />
+        
+        <!-- Slide 1: Video (dùng video mẫu) -->
+        <video class="slide" controls>
+            <source src="vid1.mp4" type="video/mp4" />
+            
+        </video>
+         <!-- Slide 2: Video (dùng video mẫu) -->
+        <video class="slide" controls>
+            <source src="vid2.mp4" type="video/mp4" />
+            
+        </video>
+         <!-- Slide 3: Video (dùng video mẫu) -->
+        <video class="slide" controls>
+            <source src="vd3.mp4" type="video/mp4" />
+            
+        </video> <!-- Slide 4: Video (dùng video mẫu) -->
+        <video class="slide" controls>
+            <source src="vs4.mp4" type="video/mp4" />
+            
+        </video> <!-- Slide 5: Video (dùng video mẫu) -->
+        <video class="slide" controls>
+            <source src="vd5.mp4" type="video/mp4" />
+            
+        </video>
+        
+
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+        <button onclick="prevSlide()">⏪ Trước</button>
+        <button onclick="nextSlide()">Tiếp theo ⏩</button>
+        <button id="slideshow-toggle-btn" onclick="toggleSlideshow()">▶️ Tự động</button>
+        <!-- Thêm onclick="toggleMusic()" cho nút nhạc -->
+        <button onclick="toggleMusic()">🎵 Bật/Tắt Nhạc</button>
+    </div>
+
+    <!-- MUSIC -->
+    <audio id="music" loop>
+        <!-- Dùng nhạc mẫu (SoundHelix) -->
+        <source src="JVKE - golden hour (official music video).mp3" type="audio/mpeg" />
+    </audio>
+
+    <audio id="music" loop>
+        <source src="JVKE - golden hour (official music video).mp3" type="audio/mpeg" />
+    </audio>
+
+    <footer class="p-4 text-sm text-gray-700 mt-auto">
+        <p class="text-sm font-normal text-gray-700 text-shadow-none">Anh iu Giang nhiều lắm ❤️</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

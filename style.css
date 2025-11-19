@@ -1,0 +1,195 @@
+/* Thiết lập chung và nền */
+body {
+    font-family: 'Arial', sans-serif;
+    background-image: url('cushin.jpg'); /* Đã dùng ảnh của bạn */
+    background-size: cover;
+    background-attachment: fixed; 
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #333;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255, 182, 193, 0.45); /* Lớp phủ hồng mờ */
+    z-index: -1;
+}
+h1 {
+    color: #da6aa6;
+    font-size: 2.8em;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 5px rgba(255, 255, 255, 1);
+}
+p {
+    font-size: 1.4em;
+    margin-top: 0;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.9);
+    font-weight: bold;
+}
+.slideshow-container {
+    position: relative;
+    max-width: 1100px; /* Khu vực slideshow rộng hơn */
+    width: 90%; 
+    margin: 0 auto 20px auto;
+    overflow: hidden;
+    border-radius: 15px; 
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    background-color: rgba(255,255,255,0.7);
+    z-index: 5; /* Đảm bảo slideshow nằm trên cột ảnh cuộn */
+}
+/* NÚT ĐIỀU HƯỚNG: CSS Tinh tế (hiện khi di chuột) */
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 18px 22px;
+    margin-top: -22px;
+    color: white;
+    font-weight: bold;
+    font-size: 24px;
+    transition: all 0.5s ease;
+    user-select: none;
+    background-color: rgba(255, 105, 180, 0.4); /* Màu hồng mờ */
+    backdrop-filter: blur(4px); /* Hiệu ứng mờ nền */
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    z-index: 5;
+    opacity: 0; /* Ẩn mặc định */
+    transform: scale(0.9); /* Co lại mặc định */
+}
+/* Hiển thị nút khi di chuột vào container */
+.slideshow-container:hover .prev, .slideshow-container:hover .next {
+    opacity: 1;
+    transform: scale(1);
+}
+.prev:hover, .next:hover {
+    background-color: rgba(255, 105, 180, 0.8);
+    transform: scale(1.05);
+}
+.next {
+    right: 0;
+    border-radius: 10px 0 0 10px; /* Bo góc ngoài */
+}
+.prev {
+    border-radius: 0 10px 10px 0; /* Bo góc ngoài */
+}
+/* End Nút Điều Hướng */
+
+.slide {
+    display: none;
+    width: 100%;
+    height: 400px; 
+    object-fit: cover;
+}
+.controls {
+    margin-bottom: 30px;
+    z-index: 10;
+    position: relative;
+}
+button {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    padding: 12px 25px; 
+    margin: 8px;
+    font-size: 17px;
+    cursor: pointer;
+    border-radius: 30px; 
+    box-shadow: 0 3px 8px rgba(255, 105, 180, 0.7);
+    transition: all 0.3s ease;
+}
+button:hover {
+    background-color: #ff1493;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(255, 105, 180, 0.9);
+}
+
+/* CSS cho hiệu ứng trái tim bay */
+.heart {
+    width: 25px; 
+    height: 25px;
+    position: fixed;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Iconic_heart.svg/1024px-Iconic_heart.svg.png') no-repeat center center;
+    background-size: contain;
+    pointer-events: none;
+    animation-name: floatUp;
+    animation-duration: 4s;
+    animation-timing-function: cubic-bezier(0.5, 0.1, 0.5, 0.9);
+    animation-iteration-count: 1;
+    z-index: 0; 
+}
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* --- CỘT ẢNH CHẠY (FALLING IMAGE COLUMNS) --- */
+.scrolling-column {
+    position: fixed;
+    top: 0;
+    width: 150px; /* Chiều rộng của cột */
+    height: 100vh;
+    overflow: hidden;
+    z-index: 1; /* Nằm dưới slideshow và trên lớp phủ nền */
+}
+
+.scrolling-column.left {
+    left: 20px; /* Cách lề trái 20px */
+}
+
+.scrolling-column.right {
+    right: 20px; /* Cách lề phải 20px */
+}
+
+.column-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px; /* Khoảng cách giữa các ảnh */
+    padding: 15px 0;
+    /* Áp dụng animation */
+    animation: scroll-down 30s linear infinite; /* Chạy chậm 30s, lặp vô hạn */
+    will-change: transform;
+}
+
+.scrolling-column img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    opacity: 0.85; /* Hơi mờ để không làm phân tán sự chú ý khỏi Slideshow chính */
+    transition: opacity 0.3s;
+}
+
+.scrolling-column img:hover {
+    opacity: 1;
+}
+
+/* Định nghĩa Animation Cuộn Xuống */
+/* Dịch chuyển lên 50% để tạo vòng lặp liền mạch (vì nội dung được nhân đôi) */
+@keyframes scroll-down {
+    0% {
+        transform: translateY(0%); 
+    }
+    100% {
+        transform: translateY(-50%); 
+    }
+}
